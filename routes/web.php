@@ -3,34 +3,18 @@
 use App\Http\Controllers\MonitoringController2;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [MonitoringController2::class, 'index']);
+
+// API endpoints untuk monitoring
+Route::prefix('monitoring')->group(function () {
+    Route::get('/data', [MonitoringController2::class, 'getData']);
+    Route::get('/logs', [MonitoringController2::class, 'getLogs']);
+    Route::get('/stats', [MonitoringController2::class, 'getStats']);
+    Route::get('/export', [MonitoringController2::class, 'exportData']);
+    Route::get('/alerts', [MonitoringController2::class, 'getAlerts']);
+    Route::post('/alerts/{id}/resolve', [MonitoringController2::class, 'resolveAlert']);
 });
 
-// Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
-// Route::get('/monitoring/send', [MonitoringController::class, 'sendSensor']); // simulasi kirim
-// Route::get('/monitoring/data', [MonitoringController::class, 'getData']);
-// Route::get('/monitoring/logs', [MonitoringController::class, 'getLogs']);
+// API endpoint untuk ESP32 (optional - jika ingin simpan ke database juga)
+Route::post('/api/sensor/store', [MonitoringController2::class, 'storeSensorData']);
 
-Route::get('/monitoring', [MonitoringController2::class, 'index']);
-Route::get('/monitoring/data', [MonitoringController2::class, 'getData']);
-Route::get('/monitoring/logs', [MonitoringController2::class, 'getLogs']);
-
-// Route::get('/kirim-sensor', function () {
-
-//     $data = [
-//         "humidity" => rand(70,90),
-//         "temperature" => rand(25,35),
-//         "timestamp" => time()
-//     ];
-
-//     $baseUrl = "https://monitoring-help-trpl-c-default-rtdb.asia-southeast1.firebasedatabase.app";
-
-//     // Update current
-//     Http::put("$baseUrl/sensors/device_01/current.json", $data);
-
-//     // Simpan logs
-//     Http::post("$baseUrl/sensors/device_01/logs.json", $data);
-
-//     return "Data terkirim + tersimpan di logs";
-// });

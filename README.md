@@ -1,59 +1,354 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💧 Water Quality Monitoring System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Real-time IoT water quality monitoring system using ESP32, Firebase, and Laravel.
 
-## About Laravel
+## 🌟 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### ✅ Real-time Monitoring
+- Live sensor data from ESP32 (pH, TDS, Turbidity)
+- Auto-refresh every 3 seconds
+- Beautiful gradient dashboard with glass morphism design
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📊 Data Visualization
+- Interactive line charts with Chart.js
+- 20 data points for trend analysis
+- Color-coded metrics with status badges
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🚨 Smart Alerts
+- Automatic alert generation for abnormal values
+- Warning and Critical severity levels
+- Auto-resolve when values return to normal
+- Alert history tracking
 
-## Learning Laravel
+### 📈 Analytics & Statistics
+- Min, Max, Average, Median, Standard Deviation
+- Water quality scoring (0-100)
+- Historical data analysis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 💾 Data Management
+- Firebase Realtime Database integration
+- Local database backup (MySQL)
+- CSV export functionality
+- Automatic data cleanup (configurable retention)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🎨 Modern UI/UX
+- Responsive design (mobile-friendly)
+- Gradient backgrounds
+- Smooth animations and transitions
+- Status indicators with pulse effects
 
-## Laravel Sponsors
+## 🛠️ Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Backend:**
+- Laravel 11
+- PHP 8.2+
+- MySQL
 
-### Premium Partners
+**Frontend:**
+- Tailwind CSS
+- Chart.js
+- Lucide Icons
+- Vanilla JavaScript
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**IoT:**
+- ESP32
+- Arduino IDE
+- Firebase Realtime Database
 
-## Contributing
+**Sensors:**
+- pH Sensor (Analog)
+- TDS Sensor (Analog)
+- Turbidity Sensor (Analog)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📋 Requirements
 
-## Code of Conduct
+- PHP >= 8.2
+- Composer
+- MySQL >= 5.7
+- Node.js & NPM (for Vite)
+- ESP32 Development Board
+- Arduino IDE
+- Firebase Account
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🚀 Installation
 
-## Security Vulnerabilities
+### 1. Clone Repository
+```bash
+git clone <repository-url>
+cd water-quality-monitoring
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2. Install Dependencies
+```bash
+composer install
+npm install
+```
 
-## License
+### 3. Environment Setup
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Configure Database
+Edit `.env` file:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=iot_trpl
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Configure Firebase
+Edit `.env` file:
+```env
+FIREBASE_DATABASE_URL=https://your-project.firebaseio.com
+FIREBASE_DEVICE_PATH=/sensors/device_01
+```
+
+### 6. Run Migrations
+```bash
+php artisan migrate
+```
+
+### 7. Start Development Server
+```bash
+php artisan serve
+npm run dev
+```
+
+Visit: `http://localhost:8000`
+
+## 🔧 ESP32 Setup
+
+### 1. Install Arduino IDE
+Download from: https://www.arduino.cc/en/software
+
+### 2. Install ESP32 Board
+- Open Arduino IDE
+- Go to File > Preferences
+- Add to "Additional Board Manager URLs":
+  ```
+  https://dl.espressif.com/dl/package_esp32_index.json
+  ```
+- Go to Tools > Board > Boards Manager
+- Search "ESP32" and install
+
+### 3. Install Libraries
+Install these libraries via Library Manager:
+- WiFi (built-in)
+- HTTPClient (built-in)
+- ArduinoJson
+- EEPROM (built-in)
+
+### 4. Configure WiFi & Firebase
+Edit `kode_iot/monitor.ino`:
+```cpp
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
+String firebaseHost = "https://your-project.firebaseio.com";
+```
+
+### 5. Upload to ESP32
+- Connect ESP32 via USB
+- Select Board: "ESP32 Dev Module"
+- Select Port
+- Click Upload
+
+## 📊 Sensor Connections
+
+### pH Sensor
+- VCC → 3.3V
+- GND → GND
+- Signal → GPIO 34
+
+### TDS Sensor
+- VCC → 3.3V
+- GND → GND
+- Signal → GPIO 35
+
+### Turbidity Sensor
+- VCC → 3.3V
+- GND → GND
+- Signal → GPIO 32
+
+## 🎯 Usage
+
+### Dashboard
+Access the main dashboard at `http://localhost:8000`
+
+Features:
+- Real-time sensor values with status badges
+- Interactive charts showing trends
+- Historical data table with pagination
+- Live connection status indicator
+
+### API Endpoints
+
+**Get Current Data:**
+```bash
+GET /monitoring/data
+```
+
+**Get Historical Logs:**
+```bash
+GET /monitoring/logs?page=1
+```
+
+**Get Statistics:**
+```bash
+GET /monitoring/stats
+```
+
+**Export to CSV:**
+```bash
+GET /monitoring/export
+```
+
+**Get Alerts:**
+```bash
+GET /monitoring/alerts?status=unresolved
+```
+
+**Store Sensor Data (ESP32):**
+```bash
+POST /api/sensor/store
+Content-Type: application/json
+
+{
+  "ph": 7.2,
+  "tds": 150.5,
+  "turbidity": 0.8,
+  "timestamp": 1234
+}
+```
+
+See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for complete API reference.
+
+## ⚙️ Configuration
+
+### Alert Thresholds
+Edit `.env`:
+```env
+ALERT_PH_MIN=6.0
+ALERT_PH_MAX=9.0
+ALERT_TDS_WARNING=600
+ALERT_TDS_CRITICAL=1000
+ALERT_TURBIDITY_WARNING=5
+ALERT_TURBIDITY_CRITICAL=10
+```
+
+### Display Settings
+```env
+MONITORING_CHART_POINTS=20
+MONITORING_LOGS_PER_PAGE=10
+MONITORING_REFRESH_INTERVAL=3000
+MONITORING_LOGS_REFRESH_INTERVAL=5000
+```
+
+### Data Retention
+```env
+MONITORING_RETENTION_DAYS=30
+```
+
+## 🧹 Maintenance
+
+### Cleanup Old Data
+```bash
+php artisan monitoring:cleanup --days=30
+```
+
+### Schedule Cleanup (Cron)
+Add to `app/Console/Kernel.php`:
+```php
+protected function schedule(Schedule $schedule)
+{
+    $schedule->command('monitoring:cleanup --days=30')
+             ->daily();
+}
+```
+
+## 📖 Documentation
+
+- [API Documentation](API_DOCUMENTATION.md)
+- [Logic Documentation](LOGIC_DOCUMENTATION.md)
+
+## 🎨 Customization
+
+### Change Theme Colors
+Edit `resources/views/monitoring/index2.blade.php`:
+```css
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+```
+
+### Modify Alert Thresholds
+Edit `app/Services/AlertService.php` or use `.env` configuration.
+
+### Add New Sensors
+1. Add migration for new column
+2. Update `SensorReading` model
+3. Modify controller to handle new data
+4. Update frontend to display new sensor
+
+## 🐛 Troubleshooting
+
+### ESP32 Not Connecting to WiFi
+- Check SSID and password
+- Ensure 2.4GHz WiFi (ESP32 doesn't support 5GHz)
+- Check signal strength
+
+### Firebase Connection Error
+- Verify Firebase URL in `.env`
+- Check Firebase database rules
+- Ensure internet connection
+
+### Data Not Updating
+- Check ESP32 serial monitor for errors
+- Verify Firebase data structure
+- Check browser console for JavaScript errors
+- Clear cache and refresh
+
+### Database Connection Error
+- Verify MySQL is running
+- Check database credentials in `.env`
+- Run `php artisan migrate`
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📝 License
+
+This project is open-source and available under the MIT License.
+
+## 🙏 Acknowledgments
+
+- ESP32 Community
+- Laravel Community
+- Firebase Team
+- Chart.js Team
+- Tailwind CSS Team
+
+## 🔮 Future Enhancements
+
+- [ ] WebSocket for true real-time updates
+- [ ] Email/SMS notifications for critical alerts
+- [ ] Mobile app (React Native)
+- [ ] Multi-device support
+- [ ] Machine learning predictions
+- [ ] Water quality recommendations
+- [ ] Report generation (PDF)
+- [ ] User authentication & roles
+- [ ] API rate limiting
+- [ ] Docker containerization
+
+---
+
+Made with ❤️ for clean water monitoring
